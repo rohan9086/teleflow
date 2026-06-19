@@ -1,6 +1,5 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
-import basicSsl from '@vitejs/plugin-basic-ssl'
 import { VitePWA } from 'vite-plugin-pwa'
 
 // B1 — PWA config tuned for Lighthouse ≥ 90 and Play Store TWA.
@@ -9,11 +8,6 @@ import { VitePWA } from 'vite-plugin-pwa'
 export default defineConfig({
   plugins: [
     react(),
-    // Local-dev HTTPS so getUserMedia works on the LAN (Chrome blocks camera
-    // + mic on plain HTTP, even from a private IP). The plugin mints a
-    // throwaway self-signed cert per dev session; the phone needs to
-    // "Accept the risk" once when first loading https://192.168.x.x:5173.
-    basicSsl({ name: 'teleflow-dev' }),
     VitePWA({
       manifest: false,
       registerType: 'autoUpdate',
@@ -35,14 +29,6 @@ export default defineConfig({
   server: {
     host: true,
     port: 5173,
-    // HTTPS is required for getUserMedia (camera + mic) on Chrome mobile,
-    // even when loading from a LAN IP. We generate a self-signed cert on
-    // the fly using @vitejs/plugin-basic-ssl so the phone can trust it.
-    // Run `npm i -D @vitejs/plugin-basic-ssl` once; the plugin is dev-only.
-  },
-  preview: {
-    host: true,
-    port: 4173,
   },
   // B1 — never ship sourcemaps in production builds
   build: {

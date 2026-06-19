@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+    <link rel="manifest" href="/manifest.json" />
+    <!-- A2 — Content Security Policy: block XSS at the browser level. -->
+    <!-- blob: in media-src/img-src is required for MediaRecorder blobs. -->
+    <!-- 'unsafe-inline' on style-src is required by Tailwind's runtime styles. -->
+    <meta http-equiv="Content-Security-Policy" content="
+      default-src 'self';
+      script-src 'self';
+      style-src 'self' 'unsafe-inline';
+      img-src 'self' data: blob:;
+      media-src 'self' blob:;
+      connect-src 'none';
+      font-src 'self' data:;
+      object-src 'none';
+      base-uri 'self';
+      form-action 'self';
+      frame-ancestors 'none';
+      upgrade-insecure-requests;
+    ">
+    <!-- A6 — explicitly declare which features this app can use. -->
+    <meta http-equiv="Permissions-Policy"
+          content="camera=(self), microphone=(self), geolocation=(), payment=(), usb=(), serial=()" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <meta name="theme-color" content="#A855F7" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="TeleFlow" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="description" content="TeleFlow — record videos on your phone while reading a scrolling script." />
+    <link rel="apple-touch-icon" href="/icons/icon-192.png" />
+    <title>TeleFlow — Mobile Teleprompter</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

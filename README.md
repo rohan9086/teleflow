@@ -1,4 +1,4 @@
-# 🎬 TeleFlow — Mobile Teleprompter PWA
+# 🎬 GlassCue — Mobile Teleprompter
 
 A 3-screen Progressive Web App for content creators. **Paste your script, hit record, and the words scroll on top of the live camera** so you can read naturally while filming.
 
